@@ -1,0 +1,19 @@
+body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+h1 {
+            background-color: #0a2540;
+            color: rgb(240, 28, 28);
+            padding: 15px;
+        }
+nav {
+            color: white;
+            margin-right: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+main {
+            padding: 20px;
+        }
