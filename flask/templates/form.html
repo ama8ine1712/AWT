@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form action="{{ action }}" method="post">
+  <p>
+    <label>Name:<br>
+      <input type="text" name="name" value="{{ student.name if student else '' }}" required>
+    </label>
+  </p>
+  <p>
+    <label>Age:<br>
+      <input type="text" name="age" value="{{ student.age if student else '' }}">
+    </label>
+  </p>
+  <p>
+    <button type="submit">Save</button>
+    <a class="button" href="{{ url_for('index') }}">Cancel</a>
+  </p>
+</form>
+{% endblock %}

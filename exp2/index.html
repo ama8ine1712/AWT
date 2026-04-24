@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task Manager</title>
+</head>
+<body>
+  <h1>Task Manager System</h1>
+
+  <h2>Add Task</h2>
+  <form action="/add-task" method="POST">
+    <label>Task Title:</label><br>
+    <input type="text" name="title" required><br><br>
+
+    <label>Description:</label><br>
+    <input type="text" name="description" required><br><br>
+
+    <button type="submit">Add Task</button>
+  </form>
+
+  <hr>
+
+  <h2>Mark Task as Completed</h2>
+  <form action="/complete-task" method="POST">
+    <label>Task ID:</label><br>
+    <input type="number" name="id" required><br><br>
+
+    <button type="submit">Complete Task</button>
+  </form>
+
+  <hr>
+
+  <h2>View Tasks</h2>
+  <a href="/tasks" target="_blank">Show Tasks</a>
+
+</body>
+</html>

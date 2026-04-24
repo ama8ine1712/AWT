@@ -1,0 +1,29 @@
+{% extends 'store/base.html' %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<h1>All Products</h1>
+{% if products %}
+<table>
+    <tr>
+        <th>Product</th>
+        <th>Description</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th></th>
+    </tr>
+    {% for product in products %}
+    <tr>
+        <td><strong>{{ product.name }}</strong></td>
+        <td style="color:#666;">{{ product.description|truncatechars:50 }}</td>
+        <td>₹{{ product.price }}</td>
+        <td>{{ product.stock }}</td>
+        <td><a class="btn btn-sm" href="{% url 'product_detail' product.pk %}">View</a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<div class="card">
+    <p>No products available right now. Check back soon!</p>
+</div>
+{% endif %}
+{% endblock %}

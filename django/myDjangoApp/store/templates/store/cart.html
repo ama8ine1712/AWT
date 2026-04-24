@@ -1,0 +1,48 @@
+{% extends 'store/base.html' %}
+{% block title %}Your Cart{% endblock %}
+{% block content %}
+<h1>Your Cart</h1>
+{% if cart %}
+<table>
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Qty</th>
+        <th>Subtotal</th>
+        <th></th>
+    </tr>
+    {% for pk, item in cart.items %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>₹{{ item.price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹{{ item.price|floatformat:2 }}</td>
+        <td><a class="btn btn-sm btn-danger" href="{% url 'remove_from_cart' pk %}">Remove</a></td>
+    </tr>
+    {% endfor %}
+    <tr>
+        <td colspan="3"><strong>Total</strong></td>
+        <td><strong>₹{{ total|floatformat:2 }}</strong></td>
+        <td></td>
+    </tr>
+</table>
+
+<div class="card" style="margin-top:24px; max-width: 420px;">
+    <h2>Place Order</h2>
+    <form method="post" action="{% url 'place_order' %}">
+        {% csrf_token %}
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" placeholder="Full name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+        <button type="submit" class="btn">Confirm Order</button>
+    </form>
+</div>
+{% else %}
+<div class="card">
+    <p>Your cart is empty. <a class="link" href="{% url 'product_list' %}">Shop now →</a></p>
+</div>
+{% endif %}
+{% endblock %}
